@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng Nhập</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        form { border: 1px solid #ccc; padding: 20px; border-radius: 5px; box-shadow: 2px 2px 10px #eee; }
+        input { display: block; margin-bottom: 10px; padding: 8px; width: 100%; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; }
+        button:hover { background: #218838; }
+        #message { color: red; margin-top: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <form id="loginForm">
+        <h2>Đăng Nhập</h2>
+        <input type="text" id="username" placeholder="Tên đăng nhập" required>
+        <input type="password" id="password" placeholder="Mật khẩu" required>
+        <button type="submit">Đăng nhập</button>
+        <div id="message"></div>
+    </form>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); // Chặn việc load lại trang
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // GỌI API XUỐNG BACKEND
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert(data.message);
+                window.location.href = 'home.html'; // Chuyển trang nếu thành công
+            } else {
+                document.getElementById('message').innerText = data.message;
+            }
+        });
+    </script>
+</body>
+</html>
